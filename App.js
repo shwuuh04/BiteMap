@@ -4,7 +4,8 @@
 // npx expo install @react-native-async-storage/async-storage
 // npx expo install expo-camera
 // npx expo install react-native-gesture-handler
-
+// npx expo install react-native-svg
+// npm install --save-dev react-native-svg-transformer
 import {
   NavigationContainer,
   DefaultTheme,
