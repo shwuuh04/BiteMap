@@ -29,6 +29,10 @@ import { COLORS } from "./src/styles.js";
 import { auth } from "./src/firebaseConfig.js";
 import ConfirmUpdateScreen from "./src/confirmUpdateScreen.js";
 
+//icons for bottom nav
+import SearchIcon from "./assets/search.svg";
+import MapIcon from "./assets/map.svg";
+import SettingsIcon from "./assets/settings.svg";
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 // preloading icons for the search page
@@ -45,16 +49,43 @@ function MainTabNavigator() {
   return (
     <Tab.Navigator
       screenOptions={{
-        tabBarShowIcon: false,
+        // tabBarShowIcon: false,
         headerShown: true,
         tabBarActiveTintColor: COLORS.accent,
         tabBarInactiveTintColor: COLORS.inactive,
+        tabBarShowLabel: true,
       }}
     >
       {/* 3 buttons at the bottom nav bar */}
-      <Tab.Screen name="Search" component={SearchScreen} />
-      <Tab.Screen name="Map" component={MapScreen} />
-      <Tab.Screen name="Settings" component={SettingsScreen} />
+      <Tab.Screen
+        name="Search"
+        component={SearchScreen}
+        options={{
+          tabBarIcon: ({ color, size }) => (
+            <SearchIcon width={size} height={size} />
+          ),
+        }}
+      />
+
+      <Tab.Screen
+        name="Map"
+        component={MapScreen}
+        options={{
+          tabBarIcon: ({ color, size }) => (
+            <MapIcon width={size} height={size} />
+          ),
+        }}
+      />
+
+      <Tab.Screen
+        name="Settings"
+        component={SettingsScreen}
+        options={{
+          tabBarIcon: ({ color, size }) => (
+            <SettingsIcon width={size} height={size} fill={color} />
+          ),
+        }}
+      />
     </Tab.Navigator>
   );
 }
