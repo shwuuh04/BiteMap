@@ -1,20 +1,41 @@
 import { StyleSheet } from "react-native";
+import { DarkTheme, DefaultTheme } from "@react-navigation/native";
 
 export const COLORS = {
   accent: "#d46c35",
-  background: "#F5F5F5",
-  darkBackground: "#121212",
-  darkCard: "#222222",
-  darkBorder: "#444444",
-  darkText: "#F5F5F5",
-  inactive: "gray",
-  lightCard: "#FFFFFF",
-  lightBorder: "#DDDDDD",
-  lightText: "#111111",
+  background: "#ffeddd",
+  darkBackground: "#45200d",
+  darkCard: "#45200d",
+  darkBorder: "#ff9d68",
+  darkText: "#ecd9cf",
+  inactive: "#ffbf9d",
+  lightCard: "#ffeddd",
+  lightBorder: "#ff9d68",
+  lightText: "#45200d",
   logout: "#d43535",
   mapBlue: "#007AFF",
   white: "#fff",
 };
+
+export function getInactiveTabColor(isDark) {
+  return isDark ? COLORS.darkText : COLORS.inactive;
+}
+
+export function getNavigationTheme(isDark) {
+  const baseTheme = isDark ? DarkTheme : DefaultTheme;
+
+  return {
+    ...baseTheme,
+    colors: {
+      ...baseTheme.colors,
+      primary: COLORS.accent,
+      background: isDark ? COLORS.darkBackground : COLORS.background,
+      card: isDark ? COLORS.darkCard : COLORS.lightCard,
+      text: isDark ? COLORS.darkText : COLORS.lightText,
+      border: isDark ? COLORS.darkBorder : COLORS.lightBorder,
+    },
+  };
+}
 
 export const SETTINGS_SWITCH_COLORS = {
   track: { false: "#767577", true: "#f6d6a4" },
@@ -37,15 +58,23 @@ export const signInStyles = StyleSheet.create({
     alignItems: "center",
     alignSelf: "center",
     justifyContent: "center",
-    marginTop: 20,
+    marginTop: 100,
     width: "80%",
   },
+
+  logo: {
+    height: 150,
+    width: 200,
+    alignSelf: "center",
+    marginBottom: 8,
+  },
+  
   title: {
-    fontSize: 36,
-    fontWeight: "bold",
+    fontSize: 50,
+    fontFamily: "SuperMellow",
     color: COLORS.accent,
     marginBottom: 20,
-    marginTop: 220,
+    marginTop: 0,
     textAlign: "center",
   },
   subtitle: {
@@ -107,6 +136,7 @@ export const signInStyles = StyleSheet.create({
 
 export const searchStyles = StyleSheet.create({
   screen: {
+    marginTop: 50,
     flex: 1,
   },
   screenLight: {
@@ -116,8 +146,9 @@ export const searchStyles = StyleSheet.create({
     backgroundColor: COLORS.darkBackground,
   },
   header: {
-    fontSize: 24,
+    fontSize: 30,
     fontWeight: "bold",
+    fontFamily: "SuperMellow" ,
     color: COLORS.accent,
     marginBottom: 20,
     marginTop: 60,
@@ -206,8 +237,14 @@ export const searchStyles = StyleSheet.create({
     alignSelf: "center",
     textAlign: "center",
     width: "80%",
-    paddingTop: 80,
+    paddingTop: 0,
   },
+
+  emptyHistoryImage: {
+    alignSelf: "center",
+    height: 300,
+  },
+
   deleteButton: {
     marginLeft: "auto",
   },
@@ -241,7 +278,7 @@ export const bottomStyles = StyleSheet.create({
     width: 45,
     height: 5,
     borderRadius: 5,
-    backgroundColor: "#CCCCCC",
+    backgroundColor: COLORS.accent,
     marginBottom: 15,
   },
 
@@ -253,7 +290,7 @@ export const bottomStyles = StyleSheet.create({
 
   closeTabButton: {
     position: "absolute",
-    top: 10,
+    top: 20,
     right: 0,
     width: 32,
     height: 32,
@@ -296,6 +333,7 @@ export const bottomStyles = StyleSheet.create({
   },
 
   directionsIcon: {
+   tintColor: "white",
     width: 18,
     height: 18,
     marginLeft: 8,
@@ -388,7 +426,7 @@ export const bottomStyles = StyleSheet.create({
   },
 
   button: {
-    backgroundColor: "#333333",
+    backgroundColor: COLORS.accent,
     borderWidth: 1,
     padding: 12,
     borderRadius: 8,
@@ -412,6 +450,7 @@ export const bottomStyles = StyleSheet.create({
 
 export const mapStyles = StyleSheet.create({
   container: {
+    marginTop: 100,
     flex: 1,
   },
   recenterButton: {
@@ -468,16 +507,19 @@ export const mapStyles = StyleSheet.create({
 
 export const settingsStyles = StyleSheet.create({
   container: {
+    marginTop: 50,
     flex: 1,
     backgroundColor: COLORS.background,
     padding: 30,
     alignItems: "center",
   },
   welcomeText: {
-    fontSize: 24,
+    fontSize: 30,
     fontWeight: "bold",
+    fontFamily: "SuperMellow",
     marginBottom: 20,
     marginTop: 20,
+    color: COLORS.accent,
   },
   buttonContainer: {
     flexDirection: "row",
@@ -635,7 +677,7 @@ export const ScanFoodTruckStyles = StyleSheet.create({
   },
 
   button: {
-    backgroundColor: "#801616",
+    backgroundColor: COLORS.accent,
     padding: 15,
     borderRadius: 8,
     marginTop: 15,

@@ -19,8 +19,7 @@ import { clearSearchHistory } from "./searchScreen.js";
 
 // Function for screen !!
 export default function SettingsScreen() {
-  // will be changed to grab the username by doing email - everything after @.  splice or whatever the method is.
-  const username = "User";
+  const username = auth.currentUser?.email?.split("@")[0] || "User";
 
   const { isDark, isSaving, changeTheme } = useAppTheme();
   const { colors } = useTheme();
@@ -29,8 +28,8 @@ export default function SettingsScreen() {
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       {/* Display the username at the top */}
-      <Text style={[styles.welcomeText, { color: colors.text }]}>
-        Hello, {username}
+      <Text style={[styles.welcomeText]}>
+        Hello, {username}!
       </Text>
 
       {/* switch source: https://reactnative.dev/docs/switch */}
@@ -111,7 +110,7 @@ export default function SettingsScreen() {
                   text: "Log Out",
                   style: "destructive",
                   onPress: async () => {
-                    await changeTheme(false);
+                    // await changeTheme(false);
                     try {
                       await clearSearchHistory();
                       await signOut(auth);

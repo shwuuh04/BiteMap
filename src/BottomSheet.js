@@ -30,7 +30,7 @@ export default function BottomSheet({
 }) {
   const { colors } = useTheme();
   const { isDark } = useAppTheme();
-  const mutedTextColor = isDark ? "#B0B0B0" : "#777777";
+  const mutedTextColor = isDark ? "#b99f8d" : "#a08a75";
   const translateY = useSharedValue(350);
   const startY = useSharedValue(350);
   const [reviewState, setReviewState] = useState({
@@ -187,8 +187,7 @@ export default function BottomSheet({
         <View style={styles.dragArea}>
           <View
             style={[
-              styles.dragHandle,
-              { backgroundColor: isDark ? "#666666" : "#CCCCCC" },
+              styles.dragHandle,,
             ]}
           />
 
@@ -237,21 +236,15 @@ export default function BottomSheet({
             </Text>
 
             <TouchableOpacity
-              style={[
-                styles.button,
-                {
-                  backgroundColor: isDark ? "#333333" : "#F5F5F5",
-                  borderColor: colors.border,
-                },
-              ]}
+              style={[styles.button]}
               onPress={openDirections}
             >
-              <Text style={[styles.buttonText, { color: colors.text }]}>
+              <Text style={[styles.buttonText]}>
                 Get Directions
               </Text>
               <Image
                 source={require("../assets/directionsIcon.png")}
-                style={[styles.directionsIcon, { tintColor: colors.text }]}
+                style={[styles.directionsIcon]}
               />
             </TouchableOpacity>
 
