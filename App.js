@@ -34,6 +34,10 @@ import ConfirmUpdateScreen from "./src/confirmUpdateScreen.js";
 import SearchIcon from "./assets/search.svg";
 import MapIcon from "./assets/map.svg";
 import SettingsIcon from "./assets/settings.svg";
+function TabIcon({ Icon, size, isDark }) {
+  return <Icon width={size} height={size} color={isDark ? "#fff" : "#000"} />;
+}
+
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 // preloading icons for the search page
@@ -47,13 +51,15 @@ const SEARCH_ICONS = [
 
 // ChatGPT helped create MainTabNavigator; Firebase auth state now controls access to the signed-in tabs.
 function MainTabNavigator() {
+  const { isDark } = useAppTheme();
+
   return (
     <Tab.Navigator
       screenOptions={{
         // tabBarShowIcon: false,
         headerShown: true,
         tabBarActiveTintColor: COLORS.accent,
-        tabBarInactiveTintColor: COLORS.inactive,
+        tabBarInactiveTintColor: isDark ? COLORS.darkText : COLORS.inactive,
         tabBarShowLabel: true,
       }}
     >
@@ -62,8 +68,8 @@ function MainTabNavigator() {
         name="Search"
         component={SearchScreen}
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <SearchIcon width={size} height={size} />
+          tabBarIcon: ({ size }) => (
+            <TabIcon Icon={SearchIcon} size={size} isDark={isDark} />
           ),
         }}
       />
@@ -72,8 +78,8 @@ function MainTabNavigator() {
         name="Map"
         component={MapScreen}
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <MapIcon width={size} height={size} />
+          tabBarIcon: ({ size }) => (
+            <TabIcon Icon={MapIcon} size={size} isDark={isDark} />
           ),
         }}
       />
@@ -82,8 +88,8 @@ function MainTabNavigator() {
         name="Settings"
         component={SettingsScreen}
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <SettingsIcon width={size} height={size} fill={color} />
+          tabBarIcon: ({ size }) => (
+            <TabIcon Icon={SettingsIcon} size={size} isDark={isDark} />
           ),
         }}
       />

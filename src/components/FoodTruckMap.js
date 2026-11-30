@@ -20,6 +20,7 @@ const FoodTruckMap = forwardRef(function FoodTruckMap(
     searchResults = [],
     searchVersion = 0,
     onTruckTap,
+    onMapReady,
   },
   ref,
 ) {
@@ -97,6 +98,11 @@ const FoodTruckMap = forwardRef(function FoodTruckMap(
     }
   }, [foodTrucks]);
 
+  // A new searchVersion remounts the WebView, so it is not ready until it loads again.
+  useEffect(() => {
+    mapIsReady.current = false;
+  }, [searchVersion]);
+
   // opening leaflet's credit URLs in browser instead of in-app. in-app has no back-button to return to our mapview, which would softlock the user. i did not want to remove the credits altogether, so this is the next best option.
   // src: comments from https://stackoverflow.com/questions/3543187/prepending-http-to-a-url-that-doesnt-already-contain-http for the https check and https://reactnative.dev/docs/linking?language=javascript for the main function
   function handleShouldStartLoadWithRequest({ url }) {
@@ -110,21 +116,25 @@ const FoodTruckMap = forwardRef(function FoodTruckMap(
 
   // Copilot helped add search results to the map's starting view and recenter control.
   useImperativeHandle(ref, () => ({
+    isReady: () => mapIsReady.current,
     recenter(latitude, longitude, offsetForBottomSheet = false) {
+      // The sheet offset is applied to the target before moving, so repeated recenters always land on the same spot instead of accumulating.
       webViewRef.current?.injectJavaScript(`
         if (window.foodTruckMap) {
           const map = window.foodTruckMap;
-          map.setView([${latitude}, ${longitude}], 14);
+          const zoom = 14;
+          let center = L.latLng(${latitude}, ${longitude});
 
           if (${offsetForBottomSheet ? "true" : "false"}) {
             const mapSize = map.getSize();
             const bottomSheetHeight = 450;
             const visibleMapHeight = Math.max(0, mapSize.y - bottomSheetHeight);
-            const targetY = visibleMapHeight / 2;
-            const yOffset = targetY - (mapSize.y / 2);
-
-            map.panBy([0, -yOffset], { animate: true });
+            const yOffset = visibleMapHeight / 2 - mapSize.y / 2;
+            const point = map.project(center, zoom).add([0, -yOffset]);
+            center = map.unproject(point, zoom);
           }
+
+          map.setView(center, zoom, { animate: true });
         }
         true;
       `);
@@ -276,6 +286,7 @@ marker.on("click", () => {
       onLoadEnd={() => {
         mapIsReady.current = true;
         injectMapData();
+        onMapReady?.();
       }}
     />
   );

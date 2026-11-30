@@ -216,7 +216,10 @@ export default function BottomSheet({
                 <View style={styles.truckRating}>
                   <Image
                     source={require("../assets/starIcon.png")}
-                    style={styles.starIconStyle}
+                    style={[
+                      styles.starIconStyle,
+                      isDark && { tintColor: colors.text },
+                    ]}
                   />
                   <Text
                     style={[styles.truckRatingText, { color: colors.text }]}

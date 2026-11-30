@@ -31,7 +31,8 @@ export default function ConfirmUpdateScreen({ route, navigation }) {
         mapLocation: newLocation,
       });
       Alert.alert("Location updated", "The food truck location was updated.");
-      navigation.navigate("SignedIn", { screen: "Map" });
+      // popTo unwinds the scan/confirm screens instead of pushing a new one.
+      navigation.popTo("SignedIn", { screen: "Map" });
     } catch (error) {
       console.error("Failed to update food truck location:", error);
       Alert.alert(
