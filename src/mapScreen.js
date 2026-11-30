@@ -1,14 +1,11 @@
+// This file is the MapScreen. It displays the OpenStreetMap, displays pins with Leaflet, and shows food truck locations in real-time. There is a BottomSheet component for showing additional truck details and reviews.
+
 import { collection, onSnapshot } from "firebase/firestore";
 import { useState, useEffect, useRef } from "react";
 import {
   Alert,
-  Text,
-  TextInput,
   TouchableOpacity,
   View,
-  Keyboard,
-  TouchableWithoutFeedback,
-  Image,
 } from "react-native";
 import * as Location from "expo-location";
 import { db } from "./firebaseConfig.js";
@@ -73,7 +70,7 @@ export default function MapScreen({ navigation, route }) {
   // getting truck data from Firestore
   useEffect(() => {
     // subscribing to Firestore onSnapshot:
-    // this listens for ANY changes made to firestore. this way, when a user updates the truck location, it will be updated in real-time for all active users
+    // this listens for ANY changes made to firestore. this way, when a user updates the truck location, it will be updated in real-time for all active users so nobody sees outdated data
     // scr: https://firebase.google.com/docs/firestore/query-data/listen
     const unsubscribe = onSnapshot(
       collection(db, "foodTrucks"),
@@ -128,7 +125,7 @@ export default function MapScreen({ navigation, route }) {
     return unsubscribe;
   }, []);
 
-  // Show a message when the search does not match a truck.
+  // Show an alert when the search does not match a truck.
   useEffect(() => {
     if (
       foodTrucksStatus === "loaded" &&
@@ -180,7 +177,7 @@ export default function MapScreen({ navigation, route }) {
     );
   }
 
-  // Function to select a truck and recenter the map
+  // Function to select a truck and recenter the map on that truck pin
   function recenterOnTruck(truck) {
     setSelectedTruck(truck);
 
@@ -190,26 +187,28 @@ export default function MapScreen({ navigation, route }) {
   // Actual view
   return (
     <View style={styles.container}>
-      {/* The map, passing the list of truck data (which the map uses to display pins) and the userLocation (which the map uses to center itself on startup) */}
+      {/* The map, passing the list of truck data (which the map uses to display pins) and the userLocation (which the map uses to center itself on startup) to FoodTruckMap.js, which houses the actual map component*/}
       <FoodTruckMap
         ref={mapRef}
         foodTrucks={foodTrucks} // passing the list of trucks
-        userLocation={location?.coords ?? null} // passing the user's location. if user didn't allow perms (earlier in code) then it is null.
+        userLocation={location?.coords ?? null} // passing the user's location. if user didn't allow perms (earlier in code) then it is null, and the app will default to Vancouver DT
         searchResults={searchResults}
         searchVersion={searchVersion}
         onTruckTap={recenterOnTruck}
         onMapReady={handleMapReady}
       />
+      {/* Gesture Tab at the bottom */}
       <BottomSheet
         foodTrucks={foodTrucks}
         selectedTruck={selectedTruck}
         onSelectTruck={recenterOnTruck}
         onClearSelection={() => setSelectedTruck(null)}
       />
+      {/* Recenter button in the bottom right side. */}
       <TouchableOpacity style={styles.recenterButton} onPress={recenterMap}>
         <View style={styles.recenterCircle} />
       </TouchableOpacity>
-      {/* food truck add button */}
+      {/* Scan button on the top right side. */}
       <TouchableOpacity
         style={styles.scanButton}
         onPress={() => navigation.navigate("ScanFoodTruck")}

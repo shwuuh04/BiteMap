@@ -1,3 +1,4 @@
+// this is the SearchScreen. it handles user inputs, searching, and displays the search history which is stored locally in AsyncStorage. 
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect, useTheme } from "@react-navigation/native";
 import { useCallback, useState } from "react";
@@ -32,6 +33,7 @@ async function getSearchHistory() {
   return history;
 }
 
+// Function to delete a specific item from the search history using the X button. This searches the AsyncStorage history list for a matching index and removes it.
 async function deleteSearchHistory(index) {
   const history = await getSearchHistory();
   const updatedHistory = history.filter(
@@ -63,8 +65,8 @@ async function addSearchTerm(term) {
   return updatedHistory;
 }
 
-// Function that clears search history by deleting the SEARCH_HISTORY_KEY from AsyncStorage
-// exported so the settings page can access the function
+// Function that clears search history by deleting the entire SEARCH_HISTORY_KEY (array) from AsyncStorage
+// exported so the settings page can access the function for the clear search history button
 export async function clearSearchHistory() {
   await AsyncStorage.removeItem(SEARCH_HISTORY_KEY);
 }
@@ -104,8 +106,8 @@ export default function SearchScreen({ navigation }) {
     }, []),
   );
 
+  // This function navigates to the MapScreen with the user's search term. searchVersion+1 ensures that searching for the same term again refreshes the map (in case the user searches for the same term consecutively)
   function openMapSearch(searchTerm) {
-    // Change the version so searching for the same term again refreshes the map.
     const nextVersion = searchVersion + 1;
     setSearchVersion(nextVersion);
     navigation.navigate("Map", {
@@ -116,9 +118,7 @@ export default function SearchScreen({ navigation }) {
 
   // Actual view
   return (
-    <View
-      style={[styles.screen, dark ? styles.screenDark : styles.screenLight]}
-    >
+    <View style={[styles.screen, dark ? styles.screenDark : styles.screenLight]}>
       <Text style={styles.header}>FIND A BITE NEAR YOU!</Text>
 
       {/* Search bar */}
@@ -164,7 +164,7 @@ export default function SearchScreen({ navigation }) {
         <Text style={styles.searchButtonText}>Search</Text>
       </TouchableOpacity>
 
-      {/* Display the recent search terms in order of recency. */}
+      {/* A flatlist displays the recent search terms, drawing from AsyncStorage */}
       <FlatList
         data={searchHistory}
         keyExtractor={(item, index) => `${index}-${item}`}
@@ -183,6 +183,7 @@ export default function SearchScreen({ navigation }) {
         renderItem={({ item, index }) => (
           <View style={[styles.historyBox, dark && styles.historyBoxDark]}>
             <View style={styles.historyItemRow}>
+              {/* the search history is displayed with a history icon and the text, this spans the width of the row so tapping the entire row will trigger a search for that term */}
               <TouchableOpacity
                 style={styles.historySearchButton}
                 onPress={() => openMapSearch(item)}
@@ -193,6 +194,7 @@ export default function SearchScreen({ navigation }) {
                 />
                 <Text style={historyTextStyle}>{item}</Text>
               </TouchableOpacity>
+              {/* the delete button on the right side */}
               <TouchableOpacity
                 style={styles.deleteButton}
                 onPress={async () => {

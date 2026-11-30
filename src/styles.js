@@ -1,3 +1,6 @@
+// this file contains all styles and colour variable declarations. Dark and light mode styles are also here. The file is a bit messy tbh. 
+// separate stylesheet objects and theme functions are created and exported for screens to access
+
 import { StyleSheet } from "react-native";
 import { DarkTheme, DefaultTheme } from "@react-navigation/native";
 
@@ -37,12 +40,14 @@ export function getNavigationTheme(isDark) {
   };
 }
 
+// Styles for the SettingsScreen's dark mode toggle
 export const SETTINGS_SWITCH_COLORS = {
   track: { false: "#767577", true: "#f6d6a4" },
   thumb: { light: "#f4f3f4", dark: COLORS.accent },
   iosBackground: "#3e3e3e",
 };
 
+// Styles for the MapScreen, specifically for map markers (the blue pins)
 export const MAP_MARKER_STYLES = {
   user: {
     radius: 8,
@@ -53,6 +58,7 @@ export const MAP_MARKER_STYLES = {
   },
 };
 
+// Styles for the SignInScreen
 export const signInStyles = StyleSheet.create({
   signInContainer: {
     alignItems: "center",
@@ -61,14 +67,12 @@ export const signInStyles = StyleSheet.create({
     marginTop: 100,
     width: "80%",
   },
-
   logo: {
     height: 150,
     width: 200,
     alignSelf: "center",
     marginBottom: 8,
   },
-  
   title: {
     fontSize: 50,
     fontFamily: "SuperMellow",
@@ -134,6 +138,7 @@ export const signInStyles = StyleSheet.create({
   },
 });
 
+// Styles for the SearchScreen
 export const searchStyles = StyleSheet.create({
   screen: {
     marginTop: 50,
@@ -239,17 +244,16 @@ export const searchStyles = StyleSheet.create({
     width: "80%",
     paddingTop: 0,
   },
-
   emptyHistoryImage: {
     alignSelf: "center",
     height: 300,
   },
-
   deleteButton: {
     marginLeft: "auto",
   },
 });
 
+// Styles for the BottomSheet component
 export const bottomStyles = StyleSheet.create({
   bottomSheet: {
     position: "absolute",
@@ -268,12 +272,10 @@ export const bottomStyles = StyleSheet.create({
     shadowOpacity: 0.15,
     shadowRadius: 5,
   },
-
   dragArea: {
     alignItems: "center",
     paddingVertical: 15,
   },
-
   dragHandle: {
     width: 45,
     height: 5,
@@ -281,13 +283,11 @@ export const bottomStyles = StyleSheet.create({
     backgroundColor: COLORS.accent,
     marginBottom: 15,
   },
-
   heading: {
     fontSize: 20,
     fontWeight: "bold",
     alignSelf: "flex-start",
   },
-
   closeTabButton: {
     position: "absolute",
     top: 20,
@@ -299,7 +299,6 @@ export const bottomStyles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-
   truckItem: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -308,30 +307,25 @@ export const bottomStyles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: "#EEEEEE",
   },
-
   truckName: {
     fontSize: 16,
     fontWeight: "bold",
     color: "#222222",
   },
-
   truckNameRow: {
     flexDirection: "row",
     alignItems: "center",
   },
-
   truckRating: {
     flexDirection: "row",
     alignItems: "center",
     marginLeft: 8,
   },
-
   starIconStyle: {
     width: 18,
     height: 18,
     resizeMode: "contain",
   },
-
   directionsIcon: {
    tintColor: "white",
     width: 18,
@@ -339,55 +333,45 @@ export const bottomStyles = StyleSheet.create({
     marginLeft: 8,
     resizeMode: "contain",
   },
-
   truckRatingText: {
     marginLeft: 4,
     fontSize: 14,
     fontWeight: "bold",
     color: "#222222",
   },
-
   truckType: {
     fontSize: 14,
     color: "#777777",
     marginTop: 4,
   },
-
   arrow: {
     fontSize: 26,
     color: "#888888",
   },
-
   truckDetails: {
     paddingTop: 10,
   },
-
-  // Layout for the selected truck's review text, rating, and photo row.
+  // Styles for the truck's review section
   detailsScroll: {
     flex: 1,
   },
-
   reviewSection: {
     marginTop: 16,
     paddingTop: 12,
     borderTopWidth: 1,
     borderTopColor: "#EEEEEE",
   },
-
   reviewHeading: {
     fontSize: 18,
     fontWeight: "bold",
     color: "#222222",
   },
-
   reviewCarousel: {
     marginTop: 10,
   },
-
   reviewCarouselContent: {
     paddingRight: 8,
   },
-
   reviewCard: {
     width: 168,
     marginRight: 12,
@@ -397,14 +381,12 @@ export const bottomStyles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: "#FAFAFA",
   },
-
   reviewImage: {
     width: "100%",
     height: 120,
     borderRadius: 8,
     backgroundColor: "#EEEEEE",
   },
-
   reviewTitle: {
     fontSize: 14,
     fontWeight: "bold",
@@ -412,19 +394,16 @@ export const bottomStyles = StyleSheet.create({
     minHeight: 44,
     marginBottom: 8,
   },
-
   reviewMessage: {
     fontSize: 14,
     color: "#777777",
     marginTop: 8,
   },
-
   coordinates: {
     fontSize: 14,
     color: "#777777",
     marginTop: 8,
   },
-
   button: {
     backgroundColor: COLORS.accent,
     borderWidth: 1,
@@ -435,12 +414,10 @@ export const bottomStyles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-
   buttonText: {
     color: "white",
     fontWeight: "bold",
   },
-
   emptyText: {
     textAlign: "center",
     color: "#777777",
@@ -448,6 +425,7 @@ export const bottomStyles = StyleSheet.create({
   },
 });
 
+// Styles for the MapScreen component
 export const mapStyles = StyleSheet.create({
   container: {
     marginTop: 100,
@@ -481,7 +459,6 @@ export const mapStyles = StyleSheet.create({
   webView: {
     flex: 1,
   },
-
   scanButton: {
     position: "absolute",
     right: 20,
@@ -505,6 +482,7 @@ export const mapStyles = StyleSheet.create({
   },
 });
 
+// Styles for the SettingsScreen
 export const settingsStyles = StyleSheet.create({
   container: {
     marginTop: 50,
@@ -553,6 +531,7 @@ export const settingsStyles = StyleSheet.create({
   },
 });
 
+// Style that sets the mapview to take up the full screen, this is used by FoodTruckMap.js since the map is drawn using HTML
 export const MAP_DOCUMENT_STYLES = `
   html, body, #map {
     height: 100%;
@@ -562,6 +541,7 @@ export const MAP_DOCUMENT_STYLES = `
   }
 `;
 
+// Styles for the ScanFoodTruckScreen
 export const ScanFoodTruckStyles = StyleSheet.create({
   container: {
     flex: 1,
@@ -574,7 +554,6 @@ export const ScanFoodTruckStyles = StyleSheet.create({
   containerDark: {
     backgroundColor: COLORS.darkBackground,
   },
-
   title: {
     fontSize: 24,
     fontWeight: "bold",
@@ -586,7 +565,6 @@ export const ScanFoodTruckStyles = StyleSheet.create({
   titleDark: {
     color: COLORS.darkText,
   },
-
   label: {
     fontSize: 16,
     marginBottom: 10,
@@ -675,7 +653,6 @@ export const ScanFoodTruckStyles = StyleSheet.create({
     backgroundColor: COLORS.darkCard,
     color: COLORS.darkText,
   },
-
   button: {
     backgroundColor: COLORS.accent,
     padding: 15,
@@ -683,7 +660,6 @@ export const ScanFoodTruckStyles = StyleSheet.create({
     marginTop: 15,
     alignItems: "center",
   },
-
   buttonText: {
     color: "white",
     fontWeight: "bold",

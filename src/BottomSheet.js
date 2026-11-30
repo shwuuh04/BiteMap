@@ -1,3 +1,4 @@
+// This is the bottomsheet that slides up on the MapScreen when a truck is selected, or when the use swipes it up. 
 import React, { useEffect, useState } from "react";
 import {
   Alert,
@@ -48,15 +49,19 @@ export default function BottomSheet({
     : "idle";
   const reviewData = currentReviewState?.data ?? null;
 
-  function collapseSheet() {
-    translateY.set(withSpring(350));
+  // Handles closing the BottomSheet using the X button. If a truck is selected, it will clear the active selection and let the user see all truck results again. If no truck is selected, it will simply close the BottomSheet
+  function handleClosePress() {
+    if (selectedTruck) {
+      onClearSelection();
+    } else {
+      translateY.set(withSpring(350));
+    }
   }
 
+  // Animate the BottomSheet into view when a truck is selected (so if a user taps a pin or if the user searches somethign up)
   useEffect(() => {
     if (selectedTruck) {
       translateY.set(withSpring(0));
-    } else {
-      translateY.set(withSpring(350));
     }
   }, [selectedTruck, translateY]);
 
@@ -109,7 +114,7 @@ export default function BottomSheet({
     };
   }, [selectedTruck]);
 
-
+  // This function is used by the Get Directions^ button. It opens the device's native maps app (on iOS, Apple Maps. on Android, Google Maps)
   // https://stackoverflow.com/questions/45527549/react-native-opening-native-maps
   async function openDirections() {
     const latitude = selectedTruck?.latitude;
@@ -174,7 +179,7 @@ export default function BottomSheet({
     };
   });
 
-  // The selected truck details and review results share a scrollable sheet area.
+  // app view! or component view i guess
   return (
     <Animated.View
       style={[
@@ -183,6 +188,7 @@ export default function BottomSheet({
         animatedStyle,
       ]}
     >
+      {/* gesture drag handle */}
       <GestureDetector gesture={pan}>
         <View style={styles.dragArea}>
           <View
@@ -191,19 +197,20 @@ export default function BottomSheet({
             ]}
           />
 
+          {/* Header with the button*/}
           <Text style={[styles.heading, { color: colors.text }]}>
             Nearby Food Trucks
           </Text>
-
           <TouchableOpacity
             style={[styles.closeTabButton, { backgroundColor: colors.text }]}
-            onPress={selectedTruck ? onClearSelection : collapseSheet}
+            onPress={handleClosePress}
           >
             <Text style={[styles.buttonText, { color: colors.card }]}>X</Text>
           </TouchableOpacity>
         </View>
       </GestureDetector>
 
+      {/* if there is selectedTruck, display that truck's info. otherwise, display all trucks. */}
       {selectedTruck ? (
         <ScrollView style={styles.detailsScroll}>
           <View style={styles.truckDetails}>
@@ -211,22 +218,39 @@ export default function BottomSheet({
               <Text style={[styles.truckName, { color: colors.text }]}>
                 {selectedTruck.name}
               </Text>
-              {reviewData?.restaurant && (
-                <View style={styles.truckRating}>
-                  <Image
-                    source={require("../assets/starIcon.png")}
-                    style={[
-                      styles.starIconStyle,
-                      isDark && { tintColor: colors.text },
-                    ]}
-                  />
-                  <Text
-                    style={[styles.truckRatingText, { color: colors.text }]}
-                  >
-                    {reviewData.restaurant.rating ?? "—"}/5
-                  </Text>
-                </View>
-              )}
+              {reviewData?.restaurant
+                ? (
+                  <View style={styles.truckRating}>
+                    <Image
+                      source={require("../assets/starIcon.png")}
+                      style={[
+                        styles.starIconStyle,
+                        isDark && { tintColor: colors.text },
+                      ]}
+                    />
+                    <Text
+                      style={[styles.truckRatingText, { color: colors.text }]}
+                    >
+                      {reviewData.restaurant.rating ?? "—"}/5
+                    </Text>
+                  </View>
+                  )
+                : (<View style={styles.truckRating}>
+                    <Image
+                      source={require("../assets/starIcon.png")}
+                      style={[
+                        styles.starIconStyle,
+                        isDark && { tintColor: colors.text },
+                      ]}
+                    />
+                    <Text
+                      style={[styles.truckRatingText, { color: colors.text }]}
+                    >
+                      ...
+                    </Text>
+                  </View>
+                  )
+                }
             </View>
             <Text style={[styles.truckType, { color: mutedTextColor }]}>
               {selectedTruck.cuisineType}

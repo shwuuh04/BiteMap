@@ -1,3 +1,6 @@
+// this file manages the dark mode theme, retrieving the saved data from AsyncStorage and setting the app's isDark boolean (which is then used by all elements to determine light/dark styling)
+// with style={ isDark ? styles.sampleDark : styles.sampleLight }
+
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Alert } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";

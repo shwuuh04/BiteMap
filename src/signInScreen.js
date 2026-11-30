@@ -1,4 +1,5 @@
-import { addDoc, collection, getDocs, query, where } from "firebase/firestore";
+// This is the signinscreen. it handles users signing in and signing up using firebase auth. 
+
 import { useState } from "react";
 import {
   Alert,
@@ -22,12 +23,11 @@ export default function SignInScreen() {
   const [activeTab, setActiveTab] = useState("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
   const fbAuth = auth;
 
   // Function to handle the submit button. Based on which tab is active, it will either sign in or sign up the user. After successful sign in/up, set the signed-in state in App.js to true, which switches the screen to the SearchScreen (main app).
   async function handleSubmit() {
-    // if either field is left empty, display error
+    // if either field is left empty, display error (shouldnt ever happen cuz the default state is signin)
     if (!email || !password) {
       Alert.alert("Error", "Please fill out all fields and try again.");
       return;
@@ -49,7 +49,7 @@ export default function SignInScreen() {
       }
       console.log("Logging in with:", { email, password });
     }
-    // ELSE occurs if the user is on SignUp page,
+    // ELSE if the user is on SignUp page,
     // create a new account via Firebase Auth with the inputted email and password
     // and switches to main app after account creation
     else {
@@ -82,12 +82,12 @@ export default function SignInScreen() {
     <View>
       {/* Container that holds the app title, the SignIn/Up toggles, the 2 input bars, and the signup button */}
     <View style={styles.signInContainer}>
+        {/* App logo and title*/}
         <Image
           source={require("../assets/BiteMapLogo.png")}
           style={styles.logo}
           resizeMode="contain"
         />
-
         <Text style={styles.title}>BITEMAP</Text>
 
         {/* Buttons to tab between sign in / sign up modes */}
@@ -127,7 +127,7 @@ export default function SignInScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* Based on active tab, either prompt the user to sign in or to create account */}
+        {/* Based on active tab, this text either prompts the user to sign in or to create an account */}
         <Text style={styles.subtitle}>
           {activeTab === "signin"
             ? "Welcome Back!"

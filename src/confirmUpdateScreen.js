@@ -1,3 +1,5 @@
+// This file is the ConfirmUpdateScreen. This shows the user an overview of the new location for a food truck and allows them to confirm the update, which then returns the user to the MapScreen (using navigation.pop).
+
 import { useState } from "react";
 import { Alert, Text, TouchableOpacity, View } from "react-native";
 import { useTheme } from "@react-navigation/native";
@@ -12,18 +14,23 @@ export default function ConfirmUpdateScreen({ route, navigation }) {
   const truck = route?.params?.truck;
   const newLocation = route?.params?.newLocation;
 
+  // format location into a readable string with N/E/S/W and degree symbols.
   function formatLocation(location) {
     const latitude = location?.latitude ?? location?._lat;
     const longitude = location?.longitude ?? location?._long;
     if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
       return "Unavailable";
     }
-
     const latitudeHemisphere = latitude >= 0 ? "N" : "S";
     const longitudeHemisphere = longitude >= 0 ? "E" : "W";
     return `${Math.abs(latitude).toFixed(6)}\u00B0 ${latitudeHemisphere}, ${Math.abs(longitude).toFixed(6)}\u00B0 ${longitudeHemisphere}`;
   }
 
+  // This function confirms the new location update. It does the following:
+  // -sets the updating state to true
+  // -updates the food truck's location in Firestore to newLocation (passed from prev. screen, which is actually just storing the user's location)
+  // -shows an alert indicating success or failure
+  // -returns the user to the MapScreen by popping the navigation stack
   async function confirmLocationUpdate() {
     setIsUpdating(true);
     try {
@@ -31,8 +38,8 @@ export default function ConfirmUpdateScreen({ route, navigation }) {
         mapLocation: newLocation,
       });
       Alert.alert("Location updated", "The food truck location was updated.");
-      // popTo unwinds the scan/confirm screens instead of pushing a new one.
-      navigation.popTo("SignedIn", { screen: "Map" });
+      // Pop twice to go back through ConfirmFoodTruck and ScanFoodTruck screens
+      navigation.pop(2);
     } catch (error) {
       console.error("Failed to update food truck location:", error);
       Alert.alert(
@@ -44,11 +51,9 @@ export default function ConfirmUpdateScreen({ route, navigation }) {
     }
   }
 
+  // app view
   return (
-    <View style={[
-      styles.container,
-      dark ? styles.containerDark : styles.containerLight,
-    ]}>
+    <View style={[styles.container, dark ? styles.containerDark : styles.containerLight,]}>
       <Text style={[
         styles.title,
         dark ? styles.titleDark : styles.titleLight,
@@ -76,7 +81,7 @@ export default function ConfirmUpdateScreen({ route, navigation }) {
         New Location: {formatLocation(newLocation)}
       </Text>
 
-      {/* map and pin of new location, not interactable */}
+      {/* display a map and pin of new location, not interactable */}
       <NewLocationMap
         userLocation={newLocation}
       />

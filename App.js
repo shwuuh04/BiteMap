@@ -6,6 +6,7 @@
 // npx expo install react-native-gesture-handler
 // npx expo install react-native-svg
 // npm install --save-dev react-native-svg-transformer
+
 import {
   NavigationContainer,
   DefaultTheme,
@@ -74,29 +75,21 @@ function MainTabNavigator() {
         options={{
           tabBarIcon: ({ color, size }) => (
             <SearchIcon width={size} height={size} color={color} />
-          ),
-        }}
-      />
-
+      ),}}/>
       <Tab.Screen
         name="Map"
         component={MapScreen}
         options={{
           tabBarIcon: ({ color, size }) => (
             <MapIcon width={size} height={size} color={color} />
-          ),
-        }}
-      />
-
+        ),}}/>
       <Tab.Screen
         name="Settings"
         component={SettingsScreen}
         options={{
           tabBarIcon: ({ color, size }) => (
             <SettingsIcon width={size} height={size} color={color} />
-          ),
-        }}
-      />
+        ),}}/>
     </Tab.Navigator>
   );
 }
@@ -118,9 +111,11 @@ export default function App() {
 }
 
 function AppContent() {
+  // isSignedIn tracks whether the user is signed in or not. If they're not, this boolean is used to send them to the SignIn Screen. otherwise, they have full access to the tab navigation and signed-in screens.
   const [isSignedIn, setIsSignedIn] = useState(null);
+  // dark mode
   const { isDark, isLoaded } = useAppTheme();
-  console.log("BiteMap state:", { isSignedIn, isDark, isLoaded });
+  // console.log("BiteMap state:", { isSignedIn, isDark, isLoaded });
 
   useEffect(() => {
     Asset.loadAsync(SEARCH_ICONS).catch((error) => {
@@ -140,6 +135,7 @@ function AppContent() {
 
   const showDark = isSignedIn && isDark;
 
+  // app view
   return (
     <NavigationContainer theme={getNavigationTheme(showDark)}>
       <StatusBar style={isDark ? "light" : "dark"} />
@@ -154,8 +150,7 @@ function AppContent() {
                 headerShown: true,
                 title: "Scan to Update Pin",
                 headerBackTitle: "Back",
-              }}
-            />
+            }}/>
             <Stack.Screen
               name="ConfirmFoodTruck"
               component={ConfirmUpdateScreen}
@@ -163,8 +158,7 @@ function AppContent() {
                 headerShown: true,
                 title: "Confirm to Update Pin",
                 headerBackTitle: "Scan",
-              }}
-            />
+            }}/>
           </>
         ) : (
           <Stack.Screen name="SignedOut" component={SignInScreen} />

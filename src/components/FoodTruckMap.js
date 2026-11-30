@@ -1,3 +1,5 @@
+// This is the map component displayed on the MapScreen. It displays a full screen map (OSM), pins for each truck location (Leaflet) and a dot on the user's location.
+// it used to display a popup on truck pins but that functionality was removed.
 import React, {
   forwardRef,
   useEffect,
@@ -231,10 +233,10 @@ marker.on("click", () => {
 
               }
 
-              // let popupContent =
-              //   "<div style='width:200px;'>" +
-              //   "<h3>" + truck.name + "</h3>" +
-              //   "<p>" + truck.type + "</p>";
+              let popupContent =
+                "<div style='width:200px;'>" +
+                "<h3>" + truck.name + "</h3>" +
+                "<p>" + truck.type + "</p>";
 
               if (truck.truckPhoto) {
                 popupContent +=
@@ -251,7 +253,8 @@ marker.on("click", () => {
                   "' style='width:100%; border-radius:8px;'>";
               }
 
-              marker.bindPopup(popupContent + "</div>");
+              // removed this so that the pop up does not actually show up, since we have the gesture tab now.
+              // marker.bindPopup(popupContent + "</div>");
             });
           };
 

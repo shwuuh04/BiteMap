@@ -1,3 +1,5 @@
+// This file is the ScanFoodTruckScreen. it uses the user's camera to scan for QR codes which translate into a code assigned to each truck on Firestore. Then it accesses Firestore to verify the truck ID, and checks the user's current location against the truck's saved location
+
 import { useState } from "react";
 import { Alert, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { useIsFocused, useTheme } from "@react-navigation/native";
@@ -7,13 +9,18 @@ import { COLORS, ScanFoodTruckStyles as styles } from "./styles.js";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import * as Location from "expo-location";
 
+// function for screen!! gets navigation prop from MapScreen
 export default function ScanFoodTruckScreen({ navigation }) {
+  // which truck the user scanned/is trying to scan?
   const [truckId, setTruckId] = useState("");
+  // does the app have camera permission?
   const [cameraPermission, requestCameraPermission] = useCameraPermissions();
+  // is the screen currently focused?
   const isFocused = useIsFocused();
+  // app light/dark theme
   const { dark } = useTheme();
 
-  // request camera permission
+  // function to request camera permission on start
   async function requestCameraAccess() {
     try {
       await requestCameraPermission();
@@ -26,7 +33,7 @@ export default function ScanFoodTruckScreen({ navigation }) {
     }
   }
 
-  // check the entered truckID against the list of trucks, return the matches
+  // check the entered truckID against the list of trucks, get the match (if valid truckID)
   async function verifyTruckId() {
     const normalizedTruckId = truckId.trim();
     if (!normalizedTruckId) {
@@ -41,7 +48,6 @@ export default function ScanFoodTruckScreen({ navigation }) {
           where("truckID", "==", normalizedTruckId),
         )
       );
-
       if (result.empty) {
         Alert.alert("Truck not found", "No food truck has that ID.");
         return;
@@ -78,6 +84,7 @@ export default function ScanFoodTruckScreen({ navigation }) {
         return;
       }
 
+      // get user's current location, falling back to last known location if necessary
       let position;
       try {
         position = await Location.getCurrentPositionAsync({
@@ -96,11 +103,13 @@ export default function ScanFoodTruckScreen({ navigation }) {
         return;
       }
 
+      // storing the user's location in newLocation, which will be passed to ConfirmFoodTruck screen to be used to update the truck location
       const newLocation = {
         latitude: position.coords.latitude,
         longitude: position.coords.longitude,
       };
 
+      // navigate to ConfirmFoodTruck screen with the loaded truck object and location params
       navigation.navigate("ConfirmFoodTruck", {
         truck,
         newLocation: newLocation,
@@ -114,11 +123,13 @@ export default function ScanFoodTruckScreen({ navigation }) {
     }
   }
 
+  // app view!
   return (
     <View style={[
       styles.container,
       dark ? styles.containerDark : styles.containerLight,
     ]}>
+      {/* Text header and info */}
       <Text style={[
         styles.title,
         dark ? styles.titleDark : styles.titleLight,
@@ -138,7 +149,8 @@ export default function ScanFoodTruckScreen({ navigation }) {
       ]}>
         Can&apos;t find the QR code? Ask the vendor for help!
       </Text>
-        {/* camera view */}
+        {/* camera view box 
+        if camera perms not given, there's a button that will ask for permission */}
         <View style={styles.cameraContainer}>
           {cameraPermission?.granted && isFocused ? (
             <CameraView
@@ -180,7 +192,7 @@ export default function ScanFoodTruckScreen({ navigation }) {
         )}
       </View>
 
-      {/* manual entry */}
+      {/* manual truckID entry if you dont want to give camera permission */}
       <Text style={[
         styles.label,
         dark ? styles.labelDark : styles.labelLight,

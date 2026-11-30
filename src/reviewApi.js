@@ -1,3 +1,5 @@
+// This file handles the Tripadvisor Review API and fetches review data. the key is stored in .env.local, which is a hidden file from github so this unfortunately will not function across other computers
+
 const TRIPADVISOR_API_URL = "https://api.fetchlayer.dev/tripadvisor";
 const FETCHLAYER_API_KEY = process.env.EXPO_PUBLIC_FETCHLAYER_API_KEY;
 

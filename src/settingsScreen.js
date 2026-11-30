@@ -1,14 +1,12 @@
-import { addDoc, collection, getDocs, query, where } from "firebase/firestore";
+// This file is the SettingsScreen. this handles theme toggling, clearing search history, and logging out. theme and search history are stored in Async
+
 import { useTheme } from "@react-navigation/native";
 import { useAppTheme } from "./themeMode.js";
 import {
   Alert,
   Text,
-  TextInput,
   TouchableOpacity,
   View,
-  Keyboard,
-  TouchableWithoutFeedback,
   Switch,
 } from "react-native";
 import { signOut } from "firebase/auth";
@@ -90,7 +88,7 @@ export default function SettingsScreen() {
 
       {/* Log out button.
       onPress, show an alert asking for confirmation
-      if user chooses logout, change the app's theme to light mode
+      if user chooses logout, change the app's theme to light mode, clear search history,
       then log the user out */}
       <View style={styles.buttonContainer}>
         <Text style={[styles.labelText, { color: colors.text }]}>Log Out</Text>
