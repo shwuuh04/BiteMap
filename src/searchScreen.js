@@ -1,7 +1,15 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect, useTheme } from "@react-navigation/native";
 import { useCallback, useState } from "react";
-import { Alert, FlatList, Image, Text, TextInput, TouchableOpacity, View } from "react-native";
+import {
+  Alert,
+  FlatList,
+  Image,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { searchStyles as styles } from "./styles.js";
 
 const SEARCH_HISTORY_KEY = "bitemap.searchHistory";
@@ -26,15 +34,17 @@ async function getSearchHistory() {
 
 async function deleteSearchHistory(index) {
   const history = await getSearchHistory();
-  const updatedHistory = history.filter((_, historyIndex) => historyIndex !== index);
+  const updatedHistory = history.filter(
+    (_, historyIndex) => historyIndex !== index,
+  );
   await AsyncStorage.setItem(
     SEARCH_HISTORY_KEY,
-    JSON.stringify(updatedHistory)
+    JSON.stringify(updatedHistory),
   );
   return updatedHistory;
 }
 
-// Function to add a search term to the history 
+// Function to add a search term to the history
 // first, trim any blank spaces from the term
 // then get the list from the getSearchHistory() function
 // add the new search term to the end of the list
@@ -48,7 +58,7 @@ async function addSearchTerm(term) {
   const updatedHistory = [...history, normalizedTerm];
   await AsyncStorage.setItem(
     SEARCH_HISTORY_KEY,
-    JSON.stringify(updatedHistory)
+    JSON.stringify(updatedHistory),
   );
   return updatedHistory;
 }
@@ -68,12 +78,8 @@ export default function SearchScreen({ navigation }) {
   const historyTextStyle = dark
     ? styles.historyTextDark
     : styles.historyTextLight;
-  const historyIconStyle = dark
-    ? styles.historyIconDark
-    : styles.historyIcon;
-  const deleteIconStyle = dark
-    ? styles.deleteIconDark
-    : styles.deleteIcon;
+  const historyIconStyle = dark ? styles.historyIconDark : styles.historyIcon;
+  const deleteIconStyle = dark ? styles.deleteIconDark : styles.deleteIcon;
 
   // When this screen is in focus, get the latest search history and update it
   // this is necessary to ensure the history is displayed properly on the screen
@@ -88,14 +94,14 @@ export default function SearchScreen({ navigation }) {
         .catch(() => {
           Alert.alert(
             "Search history unavailable",
-            "Your saved searches couldn't be loaded."
+            "Your saved searches couldn't be loaded.",
           );
         });
 
       return () => {
         isFocused = false;
       };
-    }, [])
+    }, []),
   );
 
   function openMapSearch(searchTerm) {
@@ -110,9 +116,10 @@ export default function SearchScreen({ navigation }) {
 
   // Actual view
   return (
-    <View style={[styles.screen, dark ? styles.screenDark : styles.screenLight]}>
-
-      <Text style={styles.header}>Find a Bite near you!</Text>
+    <View
+      style={[styles.screen, dark ? styles.screenDark : styles.screenLight]}
+    >
+      <Text style={styles.header}>FIND A BITE NEAR YOU!</Text>
 
       {/* Search bar */}
       <TextInput
@@ -146,7 +153,7 @@ export default function SearchScreen({ navigation }) {
           } catch {
             Alert.alert(
               "Search history unavailable",
-              "Your search couldn't be saved."
+              "Your search couldn't be saved.",
             );
           }
 
@@ -162,22 +169,19 @@ export default function SearchScreen({ navigation }) {
         data={searchHistory}
         keyExtractor={(item, index) => `${index}-${item}`}
         ListEmptyComponent={
-          <Text
-            style={[
-              styles.blankHistoryText,
-              historyTextStyle,
-            ]}
-          >
-            No search history
-          </Text>
+          <View style={styles.emptyHistory}>
+            <Image
+              source={require("../assets/noSearchHistory.png")}
+              style={styles.emptyHistoryImage}
+              resizeMode="contain"
+            />
+            <Text style={[styles.blankHistoryText, historyTextStyle]}>
+              No search history
+            </Text>
+          </View>
         }
         renderItem={({ item, index }) => (
-          <View
-            style={[
-              styles.historyBox,
-              dark && styles.historyBoxDark,
-            ]}
-          >
+          <View style={[styles.historyBox, dark && styles.historyBoxDark]}>
             <View style={styles.historyItemRow}>
               <TouchableOpacity
                 style={styles.historySearchButton}
@@ -196,10 +200,7 @@ export default function SearchScreen({ navigation }) {
                     const updatedHistory = await deleteSearchHistory(index);
                     setSearchHistory(updatedHistory);
                   } catch {
-                    Alert.alert(
-                      "Couldn't delete search",
-                      "Please try again."
-                    );
+                    Alert.alert("Couldn't delete search", "Please try again.");
                   }
                 }}
               >

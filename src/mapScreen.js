@@ -15,6 +15,7 @@ import { db } from "./firebaseConfig.js";
 //import { Map, Camera, Marker } from "@maplibre/maplibre-react-native";
 import FoodTruckMap from "./components/FoodTruckMap.js";
 import BottomSheet from "./BottomSheet.js";
+import ScanIcon from "../assets/scanIcon.svg";
 import { mapStyles as styles } from "./styles.js";
 
 // Code from https://draftbit.com/answers/get-the-users-location-in-expo/ with changes made cuz idk what Promise.Race is
@@ -183,10 +184,7 @@ export default function MapScreen({ navigation, route }) {
         style={styles.scanButton}
         onPress={() => navigation.navigate("ScanFoodTruck")}
       >
-        <Image
-          source={require("../assets/scanIcon.png")}
-          style={styles.scanIcon}
-        />
+        <ScanIcon width={30} height={30} />
       </TouchableOpacity>
     </View>
   );

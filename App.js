@@ -26,9 +26,14 @@ import MapScreen from "./src/mapScreen.js";
 import SettingsScreen from "./src/settingsScreen.js";
 import SignInScreen from "./src/signInScreen.js";
 import ScanFoodTruckScreen from "./src/ScanFoodTruckScreen.js";
-import { COLORS } from "./src/styles.js";
+import {
+  COLORS,
+  getInactiveTabColor,
+  getNavigationTheme,
+} from "./src/styles.js";
 import { auth } from "./src/firebaseConfig.js";
 import ConfirmUpdateScreen from "./src/confirmUpdateScreen.js";
+import { useFonts } from "expo-font";
 
 //icons for bottom nav
 import SearchIcon from "./assets/search.svg";
@@ -40,20 +45,21 @@ const Stack = createNativeStackNavigator();
 const SEARCH_ICONS = [
   require("./assets/historyIcon.png"),
   require("./assets/deleteIcon.png"),
-  require("./assets/scanIcon.png"),
+  // require("./assets/scanIcon.png"),
   require("./assets/starIcon.png"),
   require("./assets/directionsIcon.png"),
 ];
 
 // ChatGPT helped create MainTabNavigator; Firebase auth state now controls access to the signed-in tabs.
 function MainTabNavigator() {
+  const { isDark } = useAppTheme();
   return (
     <Tab.Navigator
       screenOptions={{
         // tabBarShowIcon: false,
-        headerShown: true,
+        headerShown: false,
         tabBarActiveTintColor: COLORS.accent,
-        tabBarInactiveTintColor: COLORS.inactive,
+        tabBarInactiveTintColor: getInactiveTabColor(isDark),
         tabBarShowLabel: true,
       }}
     >
@@ -63,7 +69,7 @@ function MainTabNavigator() {
         component={SearchScreen}
         options={{
           tabBarIcon: ({ color, size }) => (
-            <SearchIcon width={size} height={size} />
+            <SearchIcon width={size} height={size} color={color} />
           ),
         }}
       />
@@ -73,7 +79,7 @@ function MainTabNavigator() {
         component={MapScreen}
         options={{
           tabBarIcon: ({ color, size }) => (
-            <MapIcon width={size} height={size} />
+            <MapIcon width={size} height={size} color={color} />
           ),
         }}
       />
@@ -83,7 +89,7 @@ function MainTabNavigator() {
         component={SettingsScreen}
         options={{
           tabBarIcon: ({ color, size }) => (
-            <SettingsIcon width={size} height={size} fill={color} />
+            <SettingsIcon width={size} height={size} color={color} />
           ),
         }}
       />
@@ -93,6 +99,11 @@ function MainTabNavigator() {
 
 // NavigationContainer created with the use of ChatGPT for passing the props to the MainTabNavigator.
 export default function App() {
+  const [fontsLoaded, fontError] = useFonts({
+    SuperMellow: require("./assets/SuperMellow.ttf"),
+  });
+  if (!fontsLoaded && !fontError) return null;
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ThemeProvider>
@@ -105,6 +116,7 @@ export default function App() {
 function AppContent() {
   const [isSignedIn, setIsSignedIn] = useState(null);
   const { isDark, isLoaded } = useAppTheme();
+  console.log("BiteMap state:", { isSignedIn, isDark, isLoaded });
 
   useEffect(() => {
     Asset.loadAsync(SEARCH_ICONS).catch((error) => {
@@ -122,21 +134,10 @@ function AppContent() {
   // Wait for the saved preference before showing the app.
   if (!isLoaded || isSignedIn === null) return null;
 
-  const baseTheme = isDark ? DarkTheme : DefaultTheme;
+  const showDark = isSignedIn && isDark;
 
-  const theme = {
-    ...baseTheme,
-    colors: {
-      ...baseTheme.colors,
-      primary: COLORS.accent,
-      background: isDark ? COLORS.darkBackground : COLORS.background,
-      card: isDark ? COLORS.darkCard : COLORS.lightCard,
-      text: isDark ? COLORS.darkText : COLORS.lightText,
-      border: isDark ? COLORS.darkBorder : COLORS.lightBorder,
-    },
-  };
   return (
-    <NavigationContainer theme={theme}>
+    <NavigationContainer theme={getNavigationTheme(showDark)}>
       <StatusBar style={isDark ? "light" : "dark"} />
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {isSignedIn ? (
