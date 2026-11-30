@@ -36,14 +36,14 @@ export default function SignInScreen() {
     // and switches to main app after account creation
     if (activeTab === "signin") {
       try {
-        signInWithEmailAndPassword(
+        await signInWithEmailAndPassword(
           auth,
           email,
           password,
         );
       } catch (error) {
         console.log(error.message);
-        alert(error.message);
+        Alert.alert("Account not found","Invalid email or password. Try again.");
       }
       console.log("Logging in with:", { email, password });
     }
