@@ -7,11 +7,7 @@
 // npx expo install react-native-svg
 // npm install --save-dev react-native-svg-transformer
 
-import {
-  NavigationContainer,
-  DefaultTheme,
-  DarkTheme,
-} from "@react-navigation/native";
+import { NavigationContainer } from "@react-navigation/native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { onAuthStateChanged } from "firebase/auth";
@@ -40,9 +36,9 @@ import { useFonts } from "expo-font";
 import SearchIcon from "./assets/search.svg";
 import MapIcon from "./assets/map.svg";
 import SettingsIcon from "./assets/settings.svg";
-function TabIcon({ Icon, size, isDark }) {
-  return <Icon width={size} height={size} color={isDark ? "#fff" : "#000"} />;
-}
+// function TabIcon({ Icon, size, isDark }) {
+//   return <Icon width={size} height={size} color={isDark ? "#fff" : "#000"} />;
+// }
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -138,7 +134,7 @@ function AppContent() {
   // app view
   return (
     <NavigationContainer theme={getNavigationTheme(showDark)}>
-      <StatusBar style={isDark ? "light" : "dark"} />
+      <StatusBar style={showDark ? "light" : "dark"} />
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {isSignedIn ? (
           <>

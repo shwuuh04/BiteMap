@@ -8,10 +8,8 @@ import {
   TouchableOpacity,
   View,
   Image,
-  Keyboard,
-  TouchableWithoutFeedback,
 } from "react-native";
-import { db, auth } from "./firebaseConfig.js";
+import { auth } from "./firebaseConfig.js";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -38,7 +36,7 @@ export default function SignInScreen() {
     // and switches to main app after account creation
     if (activeTab === "signin") {
       try {
-        const response = await signInWithEmailAndPassword(
+        signInWithEmailAndPassword(
           auth,
           email,
           password,
@@ -54,7 +52,7 @@ export default function SignInScreen() {
     // and switches to main app after account creation
     else {
       try {
-        const response = await createUserWithEmailAndPassword(
+        await createUserWithEmailAndPassword(
           fbAuth,
           email,
           password,
