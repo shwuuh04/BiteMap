@@ -39,6 +39,10 @@ import { useFonts } from "expo-font";
 import SearchIcon from "./assets/search.svg";
 import MapIcon from "./assets/map.svg";
 import SettingsIcon from "./assets/settings.svg";
+function TabIcon({ Icon, size, isDark }) {
+  return <Icon width={size} height={size} color={isDark ? "#fff" : "#000"} />;
+}
+
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 // preloading icons for the search page

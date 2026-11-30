@@ -46,18 +46,25 @@ export default function MapScreen({ navigation, route }) {
   // getting the user's location. src: https://draftbit.com/answers/get-the-users-location-in-expo/
   const [location, setLocation] = useState(null);
   const mapRef = useRef(null);
-  let searchResults = [];
+  const pendingFocusTruck = useRef(null);
+  let matches = [];
   if (foodTrucksStatus === "loaded" && searchQuery) {
     const normalizedQuery = searchQuery.toLowerCase();
-    const matches = foodTrucks.filter(
+    matches = foodTrucks.filter(
       (truck) =>
         truck.name.toLowerCase().includes(normalizedQuery) ||
         truck.type.toLowerCase().includes(normalizedQuery),
     );
-    searchResults = matches.map(({ latitude, longitude }) => [
-      latitude,
-      longitude,
-    ]);
+  }
+  const searchResults = matches.map(({ latitude, longitude }) => [
+    latitude,
+    longitude,
+  ]);
+  // Select the first match once per search while rendering, avoiding a state update inside an effect.
+  const [handledSearchVersion, setHandledSearchVersion] = useState(0);
+  if (matches.length > 0 && handledSearchVersion !== searchVersion) {
+    setHandledSearchVersion(searchVersion);
+    setSelectedTruck(matches[0]);
   }
   useEffect(() => {
     getUserLocation().then(setLocation);
@@ -135,6 +142,28 @@ export default function MapScreen({ navigation, route }) {
     }
   }, [foodTrucksStatus, searchQuery, searchResults.length, searchVersion]);
 
+  // A successful search opens the sheet on the first match and centers on it.
+  // The map reloads on each search, so the recenter waits until it is ready.
+  useEffect(() => {
+    if (handledSearchVersion === 0 || !selectedTruck) return;
+
+    if (mapRef.current?.isReady()) {
+      mapRef.current.recenter(selectedTruck.latitude, selectedTruck.longitude, true);
+    } else {
+      pendingFocusTruck.current = selectedTruck;
+    }
+    // Only re-run for a new search, not when the selection changes otherwise.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [handledSearchVersion]);
+
+  function handleMapReady() {
+    const truck = pendingFocusTruck.current;
+    if (truck) {
+      pendingFocusTruck.current = null;
+      mapRef.current?.recenter(truck.latitude, truck.longitude, true);
+    }
+  }
+
   // Function to recenter the map on the user's location, created by CoPilot.
   function recenterMap() {
     if (!location?.coords) {
@@ -169,6 +198,7 @@ export default function MapScreen({ navigation, route }) {
         searchResults={searchResults}
         searchVersion={searchVersion}
         onTruckTap={recenterOnTruck}
+        onMapReady={handleMapReady}
       />
       <BottomSheet
         foodTrucks={foodTrucks}
