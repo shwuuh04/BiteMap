@@ -1,6 +1,6 @@
 // This file is the ScanFoodTruckScreen. it uses the user's camera to scan for QR codes which translate into a code assigned to each truck on Firestore. Then it accesses Firestore to verify the truck ID, and checks the user's current location against the truck's saved location
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Alert, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { useIsFocused, useTheme } from "@react-navigation/native";
 import { collection, getDocs, query, where } from "firebase/firestore";
@@ -20,12 +20,40 @@ export default function ScanFoodTruckScreen({ navigation }) {
   // app light/dark theme
   const { dark } = useTheme();
 
-  // function to request camera permission on start
+  // Request camera permission when screen loads
+  useEffect(() => {
+    console.log("🎥 Camera Permission State:", {
+      exists: !!cameraPermission,
+      granted: cameraPermission?.granted,
+      status: cameraPermission?.status,
+      expires: cameraPermission?.expires,
+    });
+    if (cameraPermission && !cameraPermission.granted) {
+      console.log("📱 Auto-requesting camera permission...");
+      requestCameraPermission();
+    }
+  }, [cameraPermission, requestCameraPermission]);
+
+  // function to request camera permission on demand
   async function requestCameraAccess() {
     try {
-      await requestCameraPermission();
+      console.log("📱 User tapped 'Allow Camera' button");
+      const result = await requestCameraPermission();
+      console.log("📱 Permission request result:", {
+        granted: result?.granted,
+        status: result?.status,
+        expires: result?.expires,
+      });
+      
+      if (!result?.granted) {
+        // In Expo Go, this dialog won't appear; a development build is required
+        Alert.alert(
+          "Camera permission denied",
+          "If using Expo Go, permission dialogs don't appear. Try a development build (npx expo run:ios) or grant permission in Settings > Privacy > Camera.",
+        );
+      }
     } catch (error) {
-      console.error("Camera permission request failed:", error);
+      console.error("❌ Camera permission request failed:", error);
       Alert.alert(
         "Camera unavailable",
         "Camera access couldn't be requested. Please try again.",

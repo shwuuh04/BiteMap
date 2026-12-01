@@ -21,7 +21,6 @@ export default function SignInScreen() {
   const [activeTab, setActiveTab] = useState("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const fbAuth = auth;
 
   // Function to handle the submit button. Based on which tab is active, it will either sign in or sign up the user. After successful sign in/up, set the signed-in state in App.js to true, which switches the screen to the SearchScreen (main app).
   async function handleSubmit() {
@@ -53,7 +52,7 @@ export default function SignInScreen() {
     else {
       try {
         await createUserWithEmailAndPassword(
-          fbAuth,
+          auth,
           email,
           password,
         );
