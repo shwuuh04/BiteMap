@@ -11,7 +11,7 @@ import * as Location from "expo-location";
 import { db } from "./firebaseConfig.js";
 //import { Map, Camera, Marker } from "@maplibre/maplibre-react-native";
 import FoodTruckMap from "./components/FoodTruckMap.js";
-import BottomSheet from "./BottomSheet.js";
+import BottomSheet from "./components/BottomSheet.js";
 import ScanIcon from "../assets/scanIcon.svg";
 import { mapStyles as styles } from "./styles.js";
 

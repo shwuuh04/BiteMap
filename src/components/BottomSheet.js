@@ -14,9 +14,9 @@ import {
 import { useTheme } from "@react-navigation/native";
 
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import { bottomStyles as styles } from "./styles.js";
-import { getCuisineReviews, getReviewPhotoSource } from "./reviewApi.js";
-import { useAppTheme } from "./themeMode.js";
+import { bottomStyles as styles } from "../styles.js";
+import { getCuisineReviews, getReviewPhotoSource } from "../reviewApi.js";
+import { useAppTheme } from "../themeMode.js";
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
