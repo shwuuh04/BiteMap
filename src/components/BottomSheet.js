@@ -222,7 +222,7 @@ export default function BottomSheet({
                 ? (
                   <View style={styles.truckRating}>
                     <Image
-                      source={require("../assets/starIcon.png")}
+                      source={require("../../assets/starIcon.png")}
                       style={[
                         styles.starIconStyle,
                         isDark && { tintColor: colors.text },
@@ -237,7 +237,7 @@ export default function BottomSheet({
                   )
                 : (<View style={styles.truckRating}>
                     <Image
-                      source={require("../assets/starIcon.png")}
+                      source={require("../../assets/starIcon.png")}
                       style={[
                         styles.starIconStyle,
                         isDark && { tintColor: colors.text },
@@ -267,7 +267,7 @@ export default function BottomSheet({
                 Get Directions
               </Text>
               <Image
-                source={require("../assets/directionsIcon.png")}
+                source={require("../../assets/directionsIcon.png")}
                 style={[styles.directionsIcon]}
               />
             </TouchableOpacity>

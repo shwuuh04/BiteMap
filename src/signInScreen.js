@@ -40,11 +40,11 @@ export default function SignInScreen() {
           email,
           password,
         );
-      } catch (error) {
-        console.log(error.message);
+      } catch (_error) {
+        // console.log(_error.message);
         Alert.alert("Account not found","Invalid email or password. Try again.");
       }
-      console.log("Logging in with:", { email, password });
+      // console.log("Logging in with:", { email, password });
     }
     // ELSE if the user is on SignUp page,
     // create a new account via Firebase Auth with the inputted email and password
@@ -67,10 +67,10 @@ export default function SignInScreen() {
           return;
         }
 
-        console.log(error.message);
+        // console.log(error.message);
         alert("Invalid email. Try again.");
       }
-      console.log("Signing up with:", { email, password });
+      // console.log("Signing up with:", { email, password });
     }
   }
 
@@ -156,7 +156,7 @@ export default function SignInScreen() {
           style={styles.signInButton}
           onPress={() => {
             handleSubmit();
-            console.log("submitted");
+            // console.log("submitted");
           }}
         >
           <Text style={styles.signUpText}>

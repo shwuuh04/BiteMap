@@ -22,14 +22,14 @@ export default function ScanFoodTruckScreen({ navigation }) {
 
   // Request camera permission when screen loads
   useEffect(() => {
-    console.log("🎥 Camera Permission State:", {
-      exists: !!cameraPermission,
-      granted: cameraPermission?.granted,
-      status: cameraPermission?.status,
-      expires: cameraPermission?.expires,
-    });
+    // console.log("🎥 Camera Permission State:", {
+    //   exists: !!cameraPermission,
+    //   granted: cameraPermission?.granted,
+    //   status: cameraPermission?.status,
+    //   expires: cameraPermission?.expires,
+    // });
     if (cameraPermission && !cameraPermission.granted) {
-      console.log("📱 Auto-requesting camera permission...");
+      // console.log("📱 Auto-requesting camera permission...");
       requestCameraPermission();
     }
   }, [cameraPermission, requestCameraPermission]);
@@ -37,13 +37,13 @@ export default function ScanFoodTruckScreen({ navigation }) {
   // function to request camera permission on demand
   async function requestCameraAccess() {
     try {
-      console.log("📱 User tapped 'Allow Camera' button");
+      // console.log("📱 User tapped 'Allow Camera' button");
       const result = await requestCameraPermission();
-      console.log("📱 Permission request result:", {
-        granted: result?.granted,
-        status: result?.status,
-        expires: result?.expires,
-      });
+      // console.log("📱 Permission request result:", {
+      //   granted: result?.granted,
+      //   status: result?.status,
+      //   expires: result?.expires,
+      // });
       
       if (!result?.granted) {
         // In Expo Go, this dialog won't appear; a development build is required

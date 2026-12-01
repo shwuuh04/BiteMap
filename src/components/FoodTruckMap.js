@@ -89,7 +89,7 @@ const FoodTruckMap = forwardRef(function FoodTruckMap(
       if (truck) {
         onTruckTap?.(truck);
       } else {
-        console.log("Could not find food truck:", message.truckId);
+        // console.log("Could not find food truck:", message.truckId);
       }
     }
   }
